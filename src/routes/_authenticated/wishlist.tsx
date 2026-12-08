@@ -5,7 +5,8 @@ import { SiteLayout } from "@/components/site-layout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import type { DbCourse } from "@/lib/db-courses";
-import { getSignedThumbnailUrl } from "@/lib/use-admin";
+import { useSignedCourseThumb } from "@/lib/db-courses";
+import { FadeImage } from "@/components/fade-image";
 
 export const Route = createFileRoute("/_authenticated/wishlist")({
   component: WishlistPage,
@@ -71,15 +72,12 @@ function WishlistPage() {
 }
 
 function WishItem({ c, onRemove }: { c: DbCourse; onRemove: () => void }) {
-  const [thumb, setThumb] = useState<string | null>(null);
-  useEffect(() => {
-    getSignedThumbnailUrl(c.thumbnail).then(setThumb);
-  }, [c.thumbnail]);
+  const thumb = useSignedCourseThumb(c.thumbnail);
   return (
     <div className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:shadow-md">
       <Link to="/courses/$slug" params={{ slug: c.slug }}>
         <div className="aspect-video overflow-hidden bg-gradient-to-br from-teal/20 to-green/30">
-          {thumb && <img src={thumb} alt={c.title} className="h-full w-full object-cover" />}
+          {thumb && <FadeImage src={thumb} alt={c.title} width={640} height={360} className="h-full w-full object-cover" />}
         </div>
       </Link>
       <div className="p-4">

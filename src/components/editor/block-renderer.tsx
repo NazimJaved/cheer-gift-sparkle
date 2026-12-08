@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { BookOpen, Award, Users, Sparkles, PlayCircle, CheckCircle2, Star, Heart, Target } from "lucide-react";
 import type { Block, HeroProps, HeadingProps, RichTextProps, ImageProps, CtaProps, FeaturesProps, SpacerProps, FeatureItem } from "@/lib/page-blocks";
 import { useSignedBlockImage } from "@/lib/page-blocks";
+import { FadeImage } from "@/components/fade-image";
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   BookOpen, Award, Users, Sparkles, PlayCircle, CheckCircle2, Star, Heart, Target,
@@ -94,7 +95,7 @@ function HeroBlock({ block }: { block: Block }) {
           </div>
           <div>
             {img ? (
-              <img src={img} alt={p.title || ""} className="w-full rounded-2xl border border-border object-cover" />
+              <FadeImage priority src={img} alt={p.title || ""} className="w-full rounded-2xl border border-border object-cover" />
             ) : (
               <div className="flex aspect-video items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-teal/20 to-green/30">
                 <PlayCircle className="h-16 w-16 text-teal" />
@@ -142,7 +143,7 @@ function ImageBlock({ block }: { block: Block }) {
     <section style={sectionStyle(block)}>
       <div style={innerStyle(block)}>
         {img ? (
-          <img src={img} alt={p.alt || ""} style={{ borderRadius: p.radius ?? 12, maxHeight: p.maxHeight ?? undefined }} className="mx-auto w-full object-cover" />
+          <FadeImage src={img} alt={p.alt || ""} style={{ borderRadius: p.radius ?? 12, maxHeight: p.maxHeight ?? undefined }} className="mx-auto w-full object-cover" />
         ) : (
           <div className="grid h-48 w-full place-items-center rounded-xl border border-dashed border-border text-sm text-muted-foreground">
             কোনো ইমেজ যোগ করা হয়নি

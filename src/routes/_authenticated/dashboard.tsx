@@ -14,10 +14,11 @@ import {
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
-import { getSignedThumbnailUrl } from "@/lib/use-admin";
+import { useSignedCourseThumb } from "@/lib/db-courses";
 import { useEnrolledCoursesProgress, useRecentLessons, type CourseProgress } from "@/lib/db-progress";
 import { usePublishedCourses } from "@/lib/db-courses";
 import { useWishlistIds } from "@/lib/db-wishlist";
+import { FadeImage } from "@/components/fade-image";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardPage,
@@ -223,10 +224,7 @@ function Section({
 }
 
 function ContinueLearningCard({ p }: { p: CourseProgress }) {
-  const [thumb, setThumb] = useState<string | null>(null);
-  useEffect(() => {
-    getSignedThumbnailUrl(p.course.thumbnail).then(setThumb);
-  }, [p.course.thumbnail]);
+  const thumb = useSignedCourseThumb(p.course.thumbnail);
   const target = p.lastLessonSlug
     ? { to: "/learn/$courseSlug/$lessonSlug" as const, params: { courseSlug: p.course.slug, lessonSlug: p.lastLessonSlug } }
     : { to: "/learn/$courseSlug" as const, params: { courseSlug: p.course.slug } };
@@ -234,7 +232,7 @@ function ContinueLearningCard({ p }: { p: CourseProgress }) {
     <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-teal/10 via-background to-green/10 shadow-sm">
       <div className="grid gap-4 md:grid-cols-[280px_1fr]">
         <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-teal/30 to-green/30 md:aspect-auto">
-          {thumb ? <img src={thumb} alt={p.course.title} className="h-full w-full object-cover" /> : null}
+          {thumb ? <FadeImage src={thumb} alt={p.course.title} width={640} height={360} className="h-full w-full object-cover" /> : null}
         </div>
         <div className="flex flex-col justify-center p-5">
           <span className="text-[11px] font-medium uppercase tracking-wider text-teal">চালিয়ে যান</span>
@@ -266,10 +264,7 @@ function ContinueLearningCard({ p }: { p: CourseProgress }) {
 }
 
 function EnrolledCourseCard({ p }: { p: CourseProgress }) {
-  const [thumb, setThumb] = useState<string | null>(null);
-  useEffect(() => {
-    getSignedThumbnailUrl(p.course.thumbnail).then(setThumb);
-  }, [p.course.thumbnail]);
+  const thumb = useSignedCourseThumb(p.course.thumbnail);
   const c = p.course;
   const done = p.percent === 100;
   return (
@@ -280,7 +275,7 @@ function EnrolledCourseCard({ p }: { p: CourseProgress }) {
     >
       <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-teal/20 to-green/30">
         {thumb ? (
-          <img src={thumb} alt={c.title} className="h-full w-full object-cover transition group-hover:scale-105" />
+          <FadeImage src={thumb} alt={c.title} width={640} height={360} className="h-full w-full object-cover transition group-hover:scale-105" />
         ) : (
           <PlayCircle className="h-12 w-12 text-teal" />
         )}
@@ -328,10 +323,7 @@ function RecommendedCard({
   short: string | null;
   thumbnail: string | null;
 }) {
-  const [thumb, setThumb] = useState<string | null>(null);
-  useEffect(() => {
-    getSignedThumbnailUrl(thumbnail).then(setThumb);
-  }, [thumbnail]);
+  const thumb = useSignedCourseThumb(thumbnail);
   return (
     <Link
       to="/courses/$slug"
@@ -339,7 +331,7 @@ function RecommendedCard({
       className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:shadow-md"
     >
       <div className="aspect-video overflow-hidden bg-gradient-to-br from-teal/20 to-green/30">
-        {thumb && <img src={thumb} alt={title} className="h-full w-full object-cover" />}
+        {thumb && <FadeImage src={thumb} alt={title} width={640} height={360} className="h-full w-full object-cover" />}
       </div>
       <div className="p-4">
         <h3 className="font-semibold group-hover:text-teal">{title}</h3>

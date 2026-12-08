@@ -6,6 +6,7 @@ import { useSiteContent, useSignedImage } from "@/lib/site-content";
 import { usePublishedCourses, useSignedCourseThumb, formatPrice, useMyEnrolledCourseIds, type DbCourse } from "@/lib/db-courses";
 import { usePageBlocks } from "@/lib/page-blocks";
 import { BlockRenderer } from "@/components/editor/block-renderer";
+import { FadeImage } from "@/components/fade-image";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,7 +73,7 @@ function Index() {
             <div className="relative">
               {heroImg ? (
                 <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
-                  <img src={heroImg} alt="JB IT Academy banner" className="aspect-video w-full object-cover" />
+                  <FadeImage priority src={heroImg} alt="JB IT Academy banner" width={1280} height={720} className="aspect-video w-full object-cover" />
                 </div>
               ) : (
                 <div className="flex aspect-video items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-teal/20 to-green/30 shadow-xl">
@@ -97,8 +98,8 @@ function Index() {
           <p className="text-center text-muted-foreground">এখনো কোনো কোর্স প্রকাশিত হয়নি।</p>
         ) : (
           <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-8">
-            {dbCourses.map((course) => (
-              <div key={course.id} className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)] max-w-sm">
+            {dbCourses.map((course, i) => (
+              <div key={course.id} style={{ animationDelay: `${Math.min(i, 8) * 80}ms` }} className="rise-in w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)] max-w-sm">
                 <HomeCourseCard c={course} enrolled={enrolledIds.has(course.id)} />
               </div>
             ))}
@@ -169,7 +170,7 @@ function HomeCourseCard({ c, enrolled }: { c: DbCourse; enrolled?: boolean }) {
     >
       <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-teal/20 to-green/30">
         {thumb ? (
-          <img src={thumb} alt={c.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <FadeImage src={thumb} alt={c.title} width={640} height={360} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
         ) : (
           <PlayCircle className="h-14 w-14 text-teal transition group-hover:scale-110" />
         )}

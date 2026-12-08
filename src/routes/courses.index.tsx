@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Clock, PlayCircle, Award, BookOpen, CheckCircle2 } from "lucide-react";
 import { SiteLayout } from "@/components/site-layout";
 import { usePublishedCourses, useSignedCourseThumb, useMyEnrolledCourseIds, type DbCourse } from "@/lib/db-courses";
+import { FadeImage } from "@/components/fade-image";
 
 export const Route = createFileRoute("/courses/")({
   head: () => ({
@@ -64,9 +65,11 @@ function CourseCard({ c, enrolled }: { c: DbCourse; enrolled?: boolean }) {
     >
       <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-teal/20 to-green/30">
         {thumb ? (
-          <img
+          <FadeImage
             src={thumb}
             alt={c.title}
+            width={640}
+            height={360}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
         ) : (

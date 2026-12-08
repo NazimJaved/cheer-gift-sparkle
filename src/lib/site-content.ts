@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useSignedUrl } from "@/lib/signed-url";
 
 export type FieldType = "text" | "textarea" | "image";
 
@@ -254,22 +255,35 @@ export function getPageSchema(key: string): PageSchema | undefined {
   return SITE_CONTENT_SCHEMA.find((p) => p.key === key);
 }
 
+const contentCache = new Map<string, Record<string, string>>();
+const contentInflight = new Map<string, Promise<Record<string, string>>>();
+
+function fetchSiteContent(key: string): Promise<Record<string, string>> {
+  const pending = contentInflight.get(key);
+  if (pending) return pending;
+  const p = Promise.resolve(supabase.from("site_content").select("data").eq("key", key).maybeSingle())
+    .then(({ data: row }) => {
+      const remote = (row?.data as Record<string, string> | null) ?? {};
+      contentCache.set(key, remote);
+      return remote;
+    })
+    .finally(() => contentInflight.delete(key));
+  contentInflight.set(key, p);
+  return p;
+}
+
 export function useSiteContent(key: string): Record<string, string> {
   const defaults = SITE_CONTENT_DEFAULTS[key] ?? {};
-  const [data, setData] = useState<Record<string, string>>(defaults);
+  const [data, setData] = useState<Record<string, string>>(() => ({
+    ...defaults,
+    ...(contentCache.get(key) ?? {}),
+  }));
 
   useEffect(() => {
     let cancelled = false;
-    supabase
-      .from("site_content")
-      .select("data")
-      .eq("key", key)
-      .maybeSingle()
-      .then(({ data: row }) => {
-        if (cancelled) return;
-        const remote = (row?.data as Record<string, string> | null) ?? {};
-        setData({ ...defaults, ...remote });
-      });
+    fetchSiteContent(key).then((remote) => {
+      if (!cancelled) setData({ ...defaults, ...remote });
+    });
     return () => {
       cancelled = true;
     };
@@ -284,6 +298,7 @@ export async function saveSiteContent(key: string, data: Record<string, string>)
     .from("site_content")
     .upsert({ key, data }, { onConflict: "key" });
   if (error) throw error;
+  contentCache.set(key, data);
 }
 
 export function useSignedImage(path: string | null | undefined): string | null {

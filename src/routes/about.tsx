@@ -4,6 +4,7 @@ import { SiteLayout } from "@/components/site-layout";
 import { useSiteContent, useSignedImage } from "@/lib/site-content";
 import { usePageBlocks } from "@/lib/page-blocks";
 import { BlockRenderer } from "@/components/editor/block-renderer";
+import { FadeImage } from "@/components/fade-image";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -33,7 +34,8 @@ function AboutPage() {
       <section className="mx-auto max-w-4xl px-4 py-16">
         <h1 className="text-4xl font-bold tracking-tight md:text-5xl">{c.title}</h1>
         {heroImg ? (
-          <img
+          <FadeImage
+            priority
             src={heroImg}
             alt={c.title}
             className="mt-6 w-full rounded-2xl border border-border object-cover"

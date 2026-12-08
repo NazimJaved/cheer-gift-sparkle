@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useSignedUrl } from "@/lib/signed-url";
 
 // ---------- Types ----------
 
@@ -205,24 +206,7 @@ export async function publishBlocks(page: string, blocks: Block[]) {
 // ---------- Storage image helper ----------
 
 export function useSignedBlockImage(path?: string | null) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    let alive = true;
-    if (!path) {
-      setUrl(null);
-      return;
-    }
-    supabase.storage
-      .from("course-thumbnails")
-      .createSignedUrl(path, 60 * 60)
-      .then(({ data }) => {
-        if (alive) setUrl(data?.signedUrl ?? null);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [path]);
-  return url;
+  return useSignedUrl(path, "course-thumbnails");
 }
 
 export async function uploadBlockImage(file: File): Promise<string> {

@@ -2,8 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/site-layout";
 import { useEnrolledCoursesProgress, type CourseProgress } from "@/lib/db-progress";
-import { getSignedThumbnailUrl } from "@/lib/use-admin";
+import { useSignedCourseThumb } from "@/lib/db-courses";
 import { BookOpen, Clock, Loader2, PlayCircle, Trophy } from "lucide-react";
+import { FadeImage } from "@/components/fade-image";
 
 export const Route = createFileRoute("/_authenticated/my-courses")({
   head: () => ({
@@ -58,10 +59,7 @@ function MyCoursesPage() {
 }
 
 function MyCourseCard({ p }: { p: CourseProgress }) {
-  const [thumb, setThumb] = useState<string | null>(null);
-  useEffect(() => {
-    getSignedThumbnailUrl(p.course.thumbnail).then(setThumb);
-  }, [p.course.thumbnail]);
+  const thumb = useSignedCourseThumb(p.course.thumbnail);
   const c = p.course;
   const done = p.totalLessons > 0 && p.percent === 100;
   const target = p.lastLessonSlug
@@ -75,7 +73,7 @@ function MyCourseCard({ p }: { p: CourseProgress }) {
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-teal/20 to-green/30">
         {thumb ? (
-          <img src={thumb} alt={c.title} className="h-full w-full object-cover transition group-hover:scale-105" />
+          <FadeImage src={thumb} alt={c.title} width={640} height={360} className="h-full w-full object-cover transition group-hover:scale-105" />
         ) : (
           <PlayCircle className="h-12 w-12 text-teal" />
         )}

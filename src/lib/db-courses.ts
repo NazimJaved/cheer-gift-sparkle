@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { getSignedThumbnailUrl } from "@/lib/use-admin";
+import { useSignedUrl } from "@/lib/signed-url";
 import { useAuth } from "@/lib/auth-context";
 
 export type DbCourse = {
@@ -31,15 +31,40 @@ export type DbLesson = {
   is_free_preview: boolean;
 };
 
+let publishedCache: DbCourse[] | null = null;
+let publishedInflight: Promise<DbCourse[]> | null = null;
+
+function fetchPublishedCourses(): Promise<DbCourse[]> {
+  if (!publishedInflight) {
+    publishedInflight = Promise.resolve(
+      supabase
+        .from("courses")
+        .select("*")
+        .eq("published", true)
+        .order("created_at", { ascending: false }),
+    )
+      .then(({ data }) => {
+        publishedCache = (data ?? []) as DbCourse[];
+        return publishedCache;
+      })
+      .finally(() => {
+        publishedInflight = null;
+      });
+  }
+  return publishedInflight;
+}
+
+/** Published courses; shows the last loaded list instantly and refreshes in the background. */
 export function usePublishedCourses() {
-  const [courses, setCourses] = useState<DbCourse[] | null>(null);
+  const [courses, setCourses] = useState<DbCourse[] | null>(() => publishedCache);
   useEffect(() => {
-    supabase
-      .from("courses")
-      .select("*")
-      .eq("published", true)
-      .order("created_at", { ascending: false })
-      .then(({ data }) => setCourses((data ?? []) as DbCourse[]));
+    let alive = true;
+    fetchPublishedCourses().then((list) => {
+      if (alive) setCourses(list);
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
   return courses;
 }
@@ -76,11 +101,7 @@ export function useCourseBySlug(slug: string) {
 }
 
 export function useSignedCourseThumb(path: string | null) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    getSignedThumbnailUrl(path).then(setUrl);
-  }, [path]);
-  return url;
+  return useSignedUrl(path, "course-thumbnails");
 }
 
 export function formatPrice(price: number | null, discount: number | null) {

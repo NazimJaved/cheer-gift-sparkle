@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
+import { getCachedSignedUrl } from "@/lib/signed-url";
 
 export function useIsAdmin() {
   const { isAdmin, loading } = useAuth();

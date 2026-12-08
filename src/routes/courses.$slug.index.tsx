@@ -6,6 +6,7 @@ import { useCourseBySlug, useSignedCourseThumb, formatPrice } from "@/lib/db-cou
 import { useAuth } from "@/lib/auth-context";
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
+import { FadeImage } from "@/components/fade-image";
 
 export const Route = createFileRoute("/courses/$slug/")({
   component: CourseDetail,
@@ -88,7 +89,7 @@ function CourseDetail() {
             <aside className="rounded-xl border border-border bg-card p-6 shadow-sm">
               <div className="flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-teal/20 to-green/30">
                 {thumb ? (
-                  <img src={thumb} alt={course.title} className="h-full w-full object-cover" />
+                  <FadeImage priority src={thumb} alt={course.title} width={640} height={360} className="h-full w-full object-cover" />
                 ) : (
                   <PlayCircle className="h-14 w-14 text-teal" />
                 )}

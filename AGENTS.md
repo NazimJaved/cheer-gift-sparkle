@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Private storage images go through `src/lib/signed-url.ts` (cached signed URLs) and render with `FadeImage`; why: reusing one signed URL lets the browser cache serve images instantly on later pages.
