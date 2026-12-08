@@ -6,6 +6,7 @@ import { SiteLayout } from "@/components/site-layout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import { useAchievements, useLearningStreak } from "@/lib/db-achievements";
+import { FadeImage } from "@/components/fade-image";
 
 export const Route = createFileRoute("/_authenticated/profile")({
   component: ProfilePage,
@@ -140,7 +141,7 @@ function ProfilePage() {
           <div className="relative">
             <div className="grid h-20 w-20 place-items-center overflow-hidden rounded-full bg-teal/15 text-2xl font-bold text-teal">
               {avatarUrl ? (
-                <img src={avatarUrl} alt="" className="h-full w-full object-cover" />
+                <FadeImage priority src={avatarUrl} alt="" width={80} height={80} className="h-full w-full object-cover" />
               ) : (
                 (fullName || user?.email || "?")[0].toUpperCase()
               )}
@@ -184,7 +185,7 @@ function ProfilePage() {
                         selected ? "border-teal ring-2 ring-teal/40" : "border-transparent hover:border-teal/50"
                       }`}
                     >
-                      <img src={url} alt="" className="h-full w-full object-cover" loading="lazy" />
+                      <FadeImage src={url} alt="" width={80} height={80} className="h-full w-full object-cover" />
                       {selected && (
                         <span className="absolute bottom-0 right-0 grid h-5 w-5 place-items-center rounded-full bg-teal text-teal-foreground">
                           <Check className="h-3 w-3" />

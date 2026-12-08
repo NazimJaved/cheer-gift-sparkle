@@ -9,6 +9,7 @@ import {
   saveSiteContent,
   useSignedImage,
 } from "@/lib/site-content";
+import { FadeImage } from "@/components/fade-image";
 
 export const Route = createFileRoute("/_authenticated/admin/content/$page")({
   component: AdminContentEditor,
@@ -178,7 +179,7 @@ function ImageUpload({ value, onChange }: { value: string; onChange: (v: string)
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
       {preview ? (
-        <img src={preview} alt="preview" className="h-24 w-40 rounded-md border border-border object-cover" />
+        <FadeImage src={preview} alt="preview" className="h-24 w-40 rounded-md border border-border object-cover" />
       ) : (
         <div className="grid h-24 w-40 place-items-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
           কোনো ইমেজ নেই

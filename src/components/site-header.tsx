@@ -7,6 +7,7 @@ import { useIsAdmin } from "@/lib/use-admin";
 import { useSiteContent, useSignedImage } from "@/lib/site-content";
 import { useNotifications } from "@/lib/db-notifications";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { FadeImage } from "@/components/fade-image";
 
 const nav = [
   { to: "/", label: "হোম" },
@@ -39,7 +40,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2 font-bengali">
           {logoUrl ? (
-            <img src={logoUrl} alt="" className="h-9 w-9 rounded-lg object-cover" />
+            <FadeImage priority src={logoUrl} alt="" width={36} height={36} className="h-9 w-9 rounded-lg object-cover" />
           ) : (
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-teal text-teal-foreground">
               <GraduationCap className="h-5 w-5" />

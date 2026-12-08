@@ -3,6 +3,7 @@ import { Loader2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { getSignedThumbnailUrl } from "@/lib/use-admin";
+import { FadeImage } from "@/components/fade-image";
 
 export type CourseFormValues = {
   title: string;
@@ -183,7 +184,7 @@ export function CourseForm({ initial, submitLabel, onSubmit }: Props) {
       <Field label="থাম্বনেইল ইমেজ">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           {thumbUrl ? (
-            <img src={thumbUrl} alt="thumbnail" className="h-24 w-40 rounded-md border border-border object-cover" />
+            <FadeImage src={thumbUrl} alt="thumbnail" className="h-24 w-40 rounded-md border border-border object-cover" />
           ) : (
             <div className="grid h-24 w-40 place-items-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
               কোনো ইমেজ নেই

@@ -13,11 +13,5 @@ export function useIsSuperAdmin() {
 }
 
 export async function getSignedThumbnailUrl(path: string | null): Promise<string | null> {
-  if (!path) return null;
-  // If already a full URL, return as-is
-  if (path.startsWith("http")) return path;
-  const { data } = await supabase.storage
-    .from("course-thumbnails")
-    .createSignedUrl(path, 60 * 60);
-  return data?.signedUrl ?? null;
+  return getCachedSignedUrl(path, "course-thumbnails");
 }

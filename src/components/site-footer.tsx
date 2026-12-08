@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { GraduationCap } from "lucide-react";
 import { useSiteContent, useSignedImage } from "@/lib/site-content";
+import { FadeImage } from "@/components/fade-image";
 
 export function SiteFooter() {
   const c = useSiteContent("footer");
@@ -12,7 +13,7 @@ export function SiteFooter() {
         <div className="md:col-span-2">
           <div className="flex items-center gap-2">
             {logoUrl ? (
-              <img src={logoUrl} alt={c.brand_name} className="h-9 w-9 rounded-lg object-cover" />
+              <FadeImage src={logoUrl} alt={c.brand_name} width={36} height={36} className="h-9 w-9 rounded-lg object-cover" />
             ) : (
               <span className="grid h-9 w-9 place-items-center rounded-lg bg-teal text-teal-foreground">
                 <GraduationCap className="h-5 w-5" />

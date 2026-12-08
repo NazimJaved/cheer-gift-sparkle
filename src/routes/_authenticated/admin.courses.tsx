@@ -24,6 +24,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { FadeImage } from "@/components/fade-image";
 
 type CourseRow = {
   id: string;
@@ -209,7 +210,7 @@ function AdminCoursesIndex() {
                     <td className="p-3">
                       <div className="flex items-center gap-3">
                         {thumbUrls[r.id] ? (
-                          <img
+                          <FadeImage
                             src={thumbUrls[r.id]!}
                             alt=""
                             className="h-10 w-16 rounded object-cover"

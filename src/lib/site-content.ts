@@ -302,26 +302,5 @@ export async function saveSiteContent(key: string, data: Record<string, string>)
 }
 
 export function useSignedImage(path: string | null | undefined): string | null {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    setUrl(null);
-    if (!path) {
-      return;
-    }
-    if (path.startsWith("http")) {
-      setUrl(path);
-      return;
-    }
-    supabase.storage
-      .from("course-thumbnails")
-      .createSignedUrl(path, 60 * 60)
-      .then(({ data }) => {
-        if (!cancelled) setUrl(data?.signedUrl ?? null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [path]);
-  return url;
+  return useSignedUrl(path, "course-thumbnails");
 }
